@@ -71,19 +71,25 @@ agent sessions, so it uses your plan's usage:
 claude plugin eval .
 ```
 
-## Credits
+## Sources
 
-Distilled from, and checked against, other people's work. The originals are worth reading:
-[Impeccable](https://github.com/pbakaus/impeccable),
-[Hallmark](https://github.com/Nutlope/hallmark),
-[Taste](https://github.com/Leonxlnx/taste-skill),
-[Emil Kowalski's skills](https://github.com/emilkowalski/skills),
-[Jakub Krehel's interface skills](https://github.com/jakubkrehel/skills),
-[Vercel's Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines),
-[ui-skills](https://github.com/ibelick/ui-skills),
-[Matt Pocock's skills](https://github.com/mattpocock/skills),
-Cursor's verification and code-review skills ([cursor/plugins](https://github.com/cursor/plugins)),
-and Anthropic's [frontend-design and skill-creator](https://github.com/anthropics/skills).
+Built on other people's skills. What each contributed, and where it lives here:
+
+| Skill | What this skill took from it | Where |
+|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Its baseline quality rules and banned patterns. A PRODUCT.md and DESIGN.md per project, recorded from an existing site's code or set up before a new one is built, and never overwritten silently. A shared component only once a pattern repeats three times. Its `npx impeccable detect` checker, run only with the user's OK. | [design-rules](skills/web-design-craft/references/design-rules.md) §1–2, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §1–6, [qa-playbook](skills/web-design-craft/references/qa-playbook.md) §7 |
+| [Better interface skills](https://github.com/jakubkrehel/skills) (Jakub Krehel) | Reviews in a fixed order, accessibility first and motion last. Serious problems always ranked high, the cheapest fix first, at most 15 findings, each with file and line. The table of exact values for polish. From explain-interface: labeling each claim measured, derived or guessed when taking apart someone else's site. | [design-rules](skills/web-design-craft/references/design-rules.md) §12, [qa-playbook](skills/web-design-craft/references/qa-playbook.md) §7, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §8, [intake-and-research](skills/web-design-craft/references/intake-and-research.md) §5 |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Easing curves and durations, the press scale, his ten standards for reviewing animation, and the order to fix motion in. | [design-rules](skills/web-design-craft/references/design-rules.md) §6 and §12, [qa-playbook](skills/web-design-craft/references/qa-playbook.md) §7 |
+| [deslop](https://github.com/cursor/plugins/tree/main/cursor-team-kit/skills/deslop) (Cursor) | A cleanup pass on every change before it's done. | [qa-playbook](skills/web-design-craft/references/qa-playbook.md) §7, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §8, [SKILL.md](skills/web-design-craft/SKILL.md) phase 7 |
+| [thermo-nuclear code quality review](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review) (Cursor) | A strict structure review in a fresh session: find the restructure that deletes complexity, no special cases scattered through the code, and a question for any file past about 1,000 lines. | [qa-playbook](skills/web-design-craft/references/qa-playbook.md) §7, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §8 |
+| [create-verification-skill](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) and [maintain-verification-skill](https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill) (Cursor) | A verification skill per project: launch it, check it's healthy, use it like a person would, save proof, clean up, and keep a map of its features. Prove it once, including that its checks can fail, and keep it current. | [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §7, [the verify-skill template](skills/web-design-craft/assets/verify-skill-template.md) |
+| [grill-me, now grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (Matt Pocock) | One round of up to three numbered questions, each with a recommended answer. Facts are the agent's to look up; decisions are the user's. | [SKILL.md](skills/web-design-craft/SKILL.md) phase 0, [intake-and-research](skills/web-design-craft/references/intake-and-research.md) §1, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §9 |
+| [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) (Matt Pocock) | A periodic architecture review for growing apps, not static sites. | [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §8 |
+| [oxlint-config](https://github.com/cloudflare/oxlint-config) (Cloudflare) | Use the project's own linters. Oxlint with Cloudflare's config only with the user's OK, and never added as a dependency where a repo forbids new ones. | [qa-playbook](skills/web-design-craft/references/qa-playbook.md) §7, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §8 |
+| [Hallmark](https://github.com/Nutlope/hallmark), [Taste](https://github.com/Leonxlnx/taste-skill), [Vercel's Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), [ui-skills](https://github.com/ibelick/ui-skills), Anthropic's [frontend-design](https://github.com/anthropics/skills) | The rulebook the design rules distill, as named in their introduction: Hallmark's floor of patterns that read as generated and its warning that consecutive builds converge, Taste's house rules (no carousels by default), and the interface baselines of the other three. | [design-rules](skills/web-design-craft/references/design-rules.md) §1–2, [design-system-memory](skills/web-design-craft/references/design-system-memory.md) §9 |
+| Anthropic's [skill-creator](https://github.com/anthropics/skills) | The skill's structure, validation, packaging and test cases. | the whole repository |
+
+[intake-and-research](skills/web-design-craft/references/intake-and-research.md) section 7 has the commands to fetch the latest version of each, and the order to use them in.
 
 ## License
 
