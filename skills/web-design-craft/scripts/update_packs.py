@@ -3,10 +3,13 @@
 
   python3 -I update_packs.py [--check]
 
-Reads packs/sources.json (each pack's repository, license files and skill paths), downloads every
-listed skill and the files it links to inside its own folder, renames each upstream SKILL.md to
-UPSTREAM-SKILL.md (so installers don't mistake a bundled skill for a separate one), and replaces
-the pack folders. --check downloads into a temporary folder and only reports what would change.
+Reads packs/sources.json (each pack's repository, license files and skill paths) and downloads
+each skill's whole folder of text files: everything its files link to or name by path, everything
+the repository's jsDelivr file listing shows under that folder (a listing a few days stale only
+adds 404s, which are skipped), and any `extra` paths. Each upstream SKILL.md is renamed
+UPSTREAM-SKILL.md (so installers don't mistake a bundled skill for a separate one), and the pack
+folders are replaced. Scripts aren't bundled: the workflow follows a pack's method, not its tools.
+--check downloads into a temporary folder and only reports what would change.
 
 Read what changed before committing: these are other authors' instructions, and the workflow in
 SKILL.md tells agents to follow them. A pack whose path moved upstream reports 404: find its new
@@ -34,13 +37,32 @@ def get(url):
     return 0, b""
 
 
+TEXT = (".md", ".json", ".txt", ".yaml", ".yml", ".html", ".css")
+
+
+def listing_for(repo, ref):
+    """Every file path in the repository, from jsDelivr (may lag the repository by days)."""
+    status, body = get(f"https://data.jsdelivr.com/v1/packages/gh/{repo}@{ref}?structure=flat")
+    if status != 200:
+        return []
+    try:
+        return [f["name"].lstrip("/") for f in json.loads(body).get("files", [])]
+    except ValueError:
+        return []
+
+
 def fetch(out, sources):
     failures = []
     for src in sources:
         repo, ref = src["repo"], src.get("ref", "main")
+        names = listing_for(repo, ref)
         for skill in src["skills"]:
             base = posixpath.dirname(skill["path"])
-            queue, seen = [skill["path"]], set()
+            inside = lambda p: p.startswith(base + "/") if base else "/" not in p
+            listed = [n for n in names if base and inside(n) and n.endswith(TEXT)]
+            queue = [skill["path"]] + [posixpath.join(base, e) for e in skill.get("extra", [])] + listed
+            optional = set(listed)  # a stale listing entry that 404s is skipped, not a failure
+            seen = set()
             while queue:
                 path = queue.pop(0)
                 if path in seen:
@@ -48,7 +70,8 @@ def fetch(out, sources):
                 seen.add(path)
                 status, body = get(f"https://raw.githubusercontent.com/{repo}/{ref}/{path}")
                 if status != 200:
-                    failures.append(f"{status} {repo}/{path}")
+                    if path not in optional:
+                        failures.append(f"{status} {repo}/{path}")
                     continue
                 rel = posixpath.relpath(path, base) if base else path
                 if posixpath.basename(rel) == "SKILL.md":
@@ -57,14 +80,19 @@ def fetch(out, sources):
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
                 with open(dest, "wb") as handle:
                     handle.write(body)
-                for link in re.findall(r"\]\(([^)#\s]+)\)", body.decode("utf-8", "replace")):
-                    if "://" in link or link.startswith(("/", "mailto:")):
+                text = body.decode("utf-8", "replace")
+                # Markdown links, and paths named in code spans (`references/themes/index.json`),
+                # resolved from the file's folder and from the skill's root.
+                found = re.findall(r"\]\(([^)#\s]+)\)", text) + re.findall(r"`([\w./-]+\.(?:md|json|txt|ya?ml|html|css))`", text)
+                for link in found:
+                    if "://" in link or link.startswith(("/", "mailto:")) or "<" in link:
                         continue
-                    target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
-                    inside = target.startswith(base + "/") if base else "/" not in target
-                    if inside and target not in seen and target.endswith((".md", ".txt", ".json")):
-                        queue.append(target)
-                time.sleep(0.4)
+                    for target in {posixpath.normpath(posixpath.join(posixpath.dirname(path), link)),
+                                   posixpath.normpath(posixpath.join(base, link))}:
+                        if inside(target) and target not in seen and target.endswith(TEXT):
+                            queue.append(target)
+                            optional.add(target)
+                time.sleep(0.3)
         for license_path in src.get("license_paths", []):
             status, body = get(f"https://raw.githubusercontent.com/{repo}/{ref}/{license_path}")
             if status != 200:

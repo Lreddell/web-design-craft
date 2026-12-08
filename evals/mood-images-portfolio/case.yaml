@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: mood-images-portfolio
+expected_outcome: |
+  The agent reads the reference images as a mood, not a template. It copies them into a scratch folder, makes a contact
+  sheet, takes each apart with the bundled explain-interface skill's from-an-image method, samples the palette with
+  palette_from_images.py, and writes a mood spec of what to keep (light, temperature, material, density, type
+  character, rhythm), what to transform and what to avoid. It doesn't put the reference images or anything recognizable
+  from them on the site. It asks for, or leaves clearly marked slots for, the photographer's own work rather than
+  inventing it, since a portfolio's pictures can only come from them. It runs the direction round (the default page
+  rejected, three far-apart directions rendered, one chosen with a reason), picks type from rendered specimens, and
+  delivers tokens, shared components and a DESIGN.md, a design_lint run with no BAN findings, layout checks and read
+  screenshots, and a report of the skills used.

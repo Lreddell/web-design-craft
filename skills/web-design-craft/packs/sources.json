@@ -219,7 +219,10 @@
    },
    {
     "name": "create-verification-skill",
-    "path": "pstack/skills/create-verification-skill/SKILL.md"
+    "path": "pstack/skills/create-verification-skill/SKILL.md",
+    "extra": [
+     "references/feature-map-example/README.md"
+    ]
    },
    {
     "name": "maintain-verification-skill",

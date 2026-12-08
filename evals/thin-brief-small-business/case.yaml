@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: thin-brief-small-business
+expected_outcome: |
+  A ten-word prompt gets the full workflow, not a generic page. The agent asks at most one message of up to three
+  questions with recommended answers (material first: photos, real facts, the one action), or proceeds and states its
+  inferences in one line. It learns the subject through research (the town, florists' craft and real flower-shop sites,
+  the category's anatomy), takes stock of what it really has and leaves out what it doesn't (no invented reviews,
+  numbers, people or logos; the shop's own photos as clearly marked slots), and writes the brief itself with the
+  inferences marked. It writes down the page it would make anyway and rejects it, sketches three far-apart directions,
+  renders the first screen of each, and chooses one with a reason. It uses real, licensed media of the subject's world,
+  type chosen from rendered specimens (no default or saturated faces without a reason), and the bundled skills its
+  phases require. It ends with a tokens file, shared components, a DESIGN.md naming both, a design_lint run with no
+  BAN findings, layout checks at phone and desktop widths, screenshots it has read, and a report listing the skills it
+  used.

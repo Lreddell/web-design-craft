@@ -35,6 +35,10 @@ cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__
 
 ## What it does
 
+- **Holds the same bar from any input**: a five-word prompt gets research, a written brief and a
+  round of three rendered directions; mood images and example sites are studied (palette sampled,
+  each one taken apart) and never copied; a ground-up redesign records the old site first, keeps its
+  content and wiring, and proves nothing was lost.
 - **Picks the track first**: a brand or themed page, product UI, a native, desktop or game
   interface, or an existing app to keep consistent. Each weighs the same rules differently.
 - **Runs one process**: read the repo's rules, write a brief, study references in a real browser,
@@ -47,9 +51,12 @@ cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__
 - **Holds a quality bar with exact values**: type chosen from rendered specimens, color roles in
   light and dark, layout, spring motion with easing and durations, accessibility, copy, and for
   product UI every state, forms, tables and navigation.
-- **Keeps projects consistent**: a `DESIGN.md` per site or app with each token traced to the file
-  it lives in, and a verification skill per project that launches it, drives it like a user and
-  saves proof.
+- **Keeps projects consistent**: every build leaves a tokens file, shared components and a
+  `DESIGN.md` that names them, and a verification skill per maintained project that launches it,
+  drives it like a user and saves proof.
+- **Checks for slop**: `design_lint.cjs` fails a page with generated tells (gradient text, purple to
+  blue, eyebrows, section numbers, emoji icons, rows of identical icon cards, stock or placeholder
+  copy) and warns on default fonts, a loose type scale, off-token colors and drift from DESIGN.md.
 
 ## What's inside
 
@@ -57,7 +64,7 @@ cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__
 |---|---|
 | `skills/web-design-craft/SKILL.md` | the workflow, the quality bar, the non-negotiables, and what to read next |
 | `skills/web-design-craft/references/` | app types, intake and research, design rules, media sourcing, the asset pipeline, build patterns, the QA playbook, design-system memory, the case study, and the context of the project it was built on |
-| `skills/web-design-craft/scripts/` | Playwright checks (a layout matrix across widths, states, roles and color schemes; screenshots; motion frames; signed-in sessions) and asset tools (Wikimedia Commons search, contact sheets, font specimens and subsets, seamless textures, halftones, video loops, calendar files) |
+| `skills/web-design-craft/scripts/` | Playwright checks (a layout matrix across widths, states, roles and color schemes; a slop and consistency lint; a redesign record and comparison; screenshots; motion frames; signed-in sessions) and asset tools (palettes from reference images, Wikimedia Commons search, contact sheets, font specimens and subsets, seamless textures, halftones, video loops, calendar files) |
 | `skills/web-design-craft/assets/` | templates for a `DESIGN.md` and for a project's verification skill |
 | `skills/web-design-craft/packs/` | the 33 skills it's built on, bundled whole with their licenses, and a script to refresh them |
 | `evals/` | test cases for `claude plugin eval` |
@@ -67,9 +74,10 @@ from. The Python scripts say which package is missing and how to install it.
 
 ## Tests
 
-`evals/` holds six cases: a Next.js dashboard, a consistency pass on an existing app, a native iOS
-screen, a landing page that mustn't look generated, and two on the recruitment site it was built
-on (those two expect that site's repository in the working folder). Running them starts real
+`evals/` holds nine cases: a ten-word brief for a small business, a portfolio from mood images, a
+ground-up redesign of a generic AI-looking site, a Next.js dashboard, a consistency pass on an
+existing app, a native iOS screen, a landing page that mustn't look generated, and two on the
+recruitment site it was built on (those two expect that site's repository in the working folder). Running them starts real
 agent sessions, so it uses your plan's usage:
 
 ```bash

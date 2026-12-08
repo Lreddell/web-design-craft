@@ -35,7 +35,11 @@ the bar. For TEK work also read [references/tek-context.md](references/tek-conte
   never done two ways.
 - **Verified, not assumed.** Checked in a real browser (or simulator) across the width matrix,
   every state, each signed-in role, light and dark where both exist, keyboard and reduced motion.
-  Screenshots read by eye, critique applied, no console errors.
+  Screenshots read by eye, critique applied, no console errors, and no generated tells
+  (`scripts/design_lint.cjs`).
+- **The same bar from any input.** Five words or a full deck: a thin brief means more research and
+  a direction round, never a generic page. Mood images and example sites are learned from, never
+  copied. A redesign keeps the content and wiring and replaces the system.
 
 ## Fit it to the application
 
@@ -52,6 +56,11 @@ and version. Then read what that track needs:
 Not every phase applies to every job: name the ones you skip and why, in one line (a settings form
 needs no museum scans; it needs every state), and run the rest fully.
 
+Then read the request itself with [briefs-and-directions.md](references/briefs-and-directions.md):
+a few words (section 2), reference images, moods, styles or "like this site" (section 3), a
+ground-up redesign, restyle or polish (section 4). Every one of them ends in the direction round
+(section 5) and the same deliverables (section 8).
+
 ## Required skills
 
 This workflow is built on other authors' skills, bundled whole in [packs/](packs/README.md) with
@@ -67,8 +76,10 @@ it requires (**Required:**), and a phase isn't done until they've been used. To 
 They were written for other tools in places. Follow their method, translate their paths, and don't
 run their command-line tools, sign-ins, hooks, telemetry or package installs without the user's OK.
 Authority, highest first: the user, the repository's rules, this skill's non-negotiables, then a
-pack. A pack's own scope holds (Hallmark is for new designs unless the user names it; Taste is for
-company and marketing sites). In the PR and the report, list each required skill you used and what
+pack. A pack's own scope holds: Taste is for company and marketing sites; Hallmark is for new
+designs, and its redesign method applies when the user asks for a redesign (small edits to an
+existing design stay in the project's own system); this workflow takes Hallmark's custom-direction
+route, since dealing its catalog themes needs its script. In the PR and the report, list each required skill you used and what
 it found or changed.
 
 ## Workflow
@@ -108,6 +119,14 @@ Details: [references/intake-and-research.md](references/intake-and-research.md) 
 - Write the brief: audience, the one action, facts with sources, mocks, what is public and when
   (open vs closed rush), constraints, and what "done" means. For an app: users and their top jobs
   as verbs, the main flows, roles, and the data's realities (empty, overfull, failing).
+- **Required for a thin brief:** briefs-and-directions.md section 2 (ask once or not at all, learn
+  the subject, take stock of the material, find the job and its anatomy with Hallmark's
+  `anatomy.md` and Taste's page plans, write the brief yourself with the inferences marked).
+- **Required for images, moods or examples:** section 3 (a contact sheet,
+  `jakub-krehel/explain-interface` on each, `scripts/palette_from_images.py`, a mood spec of what to
+  keep, transform and avoid).
+- **Required for a redesign:** section 4, starting with the before record
+  (`scripts/site_record.cjs`, `scripts/design_lint.cjs`, screenshots) before anything changes.
 
 ### 2. Study references in a real browser (REA)
 
@@ -135,7 +154,13 @@ Details: [references/intake-and-research.md](references/intake-and-research.md) 
 
 ### 3. Commit to a direction
 
-Write a short art direction before building:
+**Required first: go wide, then choose** (briefs-and-directions.md section 5, after Hallmark's
+custom direction, `packs/hallmark/hallmark/references/direction.md`): write down the page you'd make
+anyway and ban it; sketch three directions as far apart as you can; render the first screen of each
+with real copy and pictures; choose the one a design lead would fight for (with the user, when
+they're around); check it against the memory and competitor tests (section 6).
+
+Then write a short art direction before building:
 
 - the world (what the page is, physically) or, for a product, its personality and density
 - the palette as hex tokens taken from its materials, as roles, in light and dark if both ship
@@ -155,9 +180,9 @@ and tokens with `jakub-krehel/better-colors` (palette generation, token naming, 
 grid with `jakub-krehel/better-layout` and Impeccable's `layout`. Torn between directions: render
 them with `jakub-krehel/variant` and choose by looking.
 
-Seed a short DESIGN.md from this direction (`assets/design-md-template.md`). For a new site or app,
-also write a PRODUCT.md if nothing in the repo states product truth. A themed section of a larger
-site keeps its own DESIGN.md next to its code.
+Seed a short DESIGN.md from this direction (`assets/design-md-template.md`) and the tokens file
+it will name. For a new site or app, also write a PRODUCT.md if nothing in the repo states product
+truth. A themed section of a larger site keeps its own DESIGN.md next to its code.
 
 ### 4. Source real content and media
 
@@ -230,6 +255,14 @@ roles, data), and light and dark where both exist, checking for:
 Then write small checks for page-specific facts: which links show in each phase, statuses, what
 each role sees, focus after actions, the reduced-motion state.
 
+**Required:** `node scripts/design_lint.cjs --url <origin> --pages <every page> --widths 390,1440
+--design-md <DESIGN.md>` (both schemes when both ship). No BAN findings: gradient text, purple to
+blue, eyebrows, section numbers, emoji icons, rows of same-size icon cards, placeholder or stock
+copy. Fix each warning (default or saturated fonts, a loose type scale, off-token or undocumented
+colors, glass, arrows on links, copy tells) or record the reason in DESIGN.md and pass it with
+`--allow`. A redesign also runs `scripts/site_record.cjs --compare before.json`: nothing lost
+without a reason.
+
 Then look: first screens, each section, each state, zoomed details, motion frames. Run
 `design:design-critique` on the screenshots when it's installed (otherwise critique them against
 design-rules.md yourself) and fix what it finds.
@@ -264,10 +297,14 @@ Playbook, review passes and known bugs: [references/qa-playbook.md](references/q
   - deliberate design exceptions
   - how to preview states
   - what was checked
-- Record the system: rewrite DESIGN.md from the shipped code with Impeccable's `document`, and use
-  its `extract` once a pattern repeats three times. For a site or app you'll maintain, create its
-  verification skill with `cursor/create-verification-skill` (or update it with
-  `maintain-verification-skill`), shaped like `assets/verify-skill-template.md`, and run it once.
+- **Required for every build, not only sites someone will maintain:** the tokens in one source,
+  the shared components (one version of each, with its states), and DESIGN.md rewritten from the
+  shipped code with Impeccable's `document`, naming the tokens file and each component's file
+  (briefs-and-directions.md section 7). Use `extract` once a pattern repeats three times. A design
+  without DESIGN.md isn't finished.
+- For a site or app you'll maintain, create its verification skill with
+  `cursor/create-verification-skill` (or update it with `maintain-verification-skill`), shaped like
+  `assets/verify-skill-template.md`, and run it once.
 - Stop what you started (a dev server's whole process group) and delete saved sessions.
 - Send the user 2x screenshots of what changed, on the device they care about.
 - Report briefly: what changed, what you verified, what's mocked, which required skills you used
@@ -324,6 +361,9 @@ scripts find Playwright through `_pw.cjs`: a global install, or the project you 
 | `loop_video.sh` | seamless crossfaded loop, encoded to AV1 WebM, H.264 MP4 and a poster | ffmpeg |
 | `subset_font.py` | Latin subset or a one-word static instance of a variable font, as WOFF2 | fontTools, brotli |
 | `make_ics.py` | add-to-calendar files from an events JSON (UTC, folded, escaped) | |
+| `design_lint.cjs` | generated tells (BAN and WARN) and the system's consistency: type scale, families, colors, radii, shadows, tokens, drift from DESIGN.md | Playwright |
+| `site_record.cjs` | record a site's links, forms, fields, buttons, test hooks, handlers, headings, images and ids before a redesign; `--compare` lists what's lost | Playwright |
+| `palette_from_images.py` | the main colors of reference images, per image and merged, with a swatch sheet | numpy, Pillow |
 | `update_packs.py` | refresh the bundled skills from upstream (`--check` previews the changes) | |
 
 ## References
@@ -331,6 +371,7 @@ scripts find Playwright through `_pw.cjs`: a global install, or the project you 
 | File | Read when |
 |---|---|
 | [case-study-casino-royale.md](references/case-study-casino-royale.md) | first: the bar, the decisions, the follow-ups |
+| [briefs-and-directions.md](references/briefs-and-directions.md) | every request: thin briefs, reference images and moods, ground-up redesigns, the direction round, uniqueness, the deliverables |
 | [app-types.md](references/app-types.md) | picking the track: product UI, frameworks, native, desktop, games; running and verifying apps |
 | [tek-context.md](references/tek-context.md) | any TEK work: repos, rules, PRs, rush pages, recruitment blocks |
 | [intake-and-research.md](references/intake-and-research.md) | phases 0 to 2: decks, moodboards, REA, finding references, loading design skills |

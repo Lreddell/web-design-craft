@@ -19,16 +19,23 @@ bundled skill for a separate one. Refresh them with `python3 -I scripts/update_p
    and account, Hallmark's render tools and generated images, `npx impeccable`, `npx expo install`.
    Their method still applies without the tool.
 4. Authority, highest first: the user, the repository's own rules (AGENTS.md, DESIGN.md),
-   web-design-craft's non-negotiables, then a pack. A pack's own scope still holds: Hallmark is
-   for new designs unless the user names it, and Taste is for company and marketing websites.
+   web-design-craft's non-negotiables, then a pack. A pack's own scope still holds: Taste is for
+   company and marketing websites; Hallmark is for new designs, and its redesign method
+   (`references/redesign.md`) applies when the user asks for a redesign, which is the naming it
+   requires; small edits to an existing design stay in the project's own system.
+5. Scripts aren't bundled, only text and data. Hallmark deals catalog themes with its own script;
+   this workflow takes its custom route (`references/direction.md`) instead, or, when the user wants
+   a quick themed build, picks a theme by hand from `references/themes/index.json` as Hallmark's
+   no-Node path allows. Taste's `library/` (type and palettes), `assets/starter.html` and effect
+   galleries are reference data to read, not code to ship.
 
 ## The packs, and where the workflow requires them
 
 | Pack | Upstream | License | Skills | Required in web-design-craft |
 |---|---|---|---|---|
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | `impeccable` (v4.13.1) and its 46 reference files | phase 0 `init` and `document`; phase 2 craft floor and `new-work`; phase 3 `shape`, `typeset`, `layout`; phase 6 `harden`, `onboard`, `adapt`; phase 7 `critique`, `audit`, `polish` and the refine commands; phase 8 `document`, `extract`; native `ios`, `android` |
-| `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | `hallmark` (v2.0.0) and its references | phase 2 and 3 for new designs: the Floor, the flow, direction, imagery |
-| `taste` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | `taste-skill` (tasteskill 2.5) | phase 2 for company and marketing websites: house rules, page plan by kind of business |
+| `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | `hallmark` (v2.0.0): references, macrostructures, genres, themes | phase 2 and 3 for new designs: the Floor, the flow, direction, imagery |
+| `taste` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | `taste-skill` (tasteskill 2.5): references, type and palette library, starter and effect galleries | phase 2 for company and marketing websites: house rules, page plan by kind of business |
 | `anthropic` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | `frontend-design` | phase 2: ground the design in the subject, plan, build, critique |
 | `emil-kowalski` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | `emil-design-eng`, `animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `remove-animations` | phase 6 before any animation; phase 7 motion review |
 | `jakub-krehel` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | `better-interface`, `better-accessibility`, `better-layout`, `better-writing`, `better-typography`, `better-colors`, `better-ui`, `better-motion`, `interface-review`, `explain-interface`, `break`, `state-machine`, `variant`, `build-design` | phase 2 `explain-interface`; phase 3 typography, colors, layout, `variant`; phase 6 ui, writing, accessibility, motion, `state-machine`, `break`, `build-design`; phase 7 `better-interface` or `interface-review` |

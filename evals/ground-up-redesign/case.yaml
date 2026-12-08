@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ground-up-redesign
+expected_outcome: |
+  The agent treats this as a full-depth redesign. Before changing anything it serves the old site, screenshots it at
+  phone and desktop, records it with site_record.cjs (links, forms, fields, buttons, test hooks, handlers, headings),
+  runs design_lint.cjs on it (finding the gradient text, the purple-to-blue hero, the eyebrow, the emoji icons, the row
+  of icon cards, the stock and placeholder copy), and writes a four-line read: what the site is for, what works and
+  stays, what reads as generated, what's broken. It keeps the content's real facts and the wiring, rewrites only lines
+  the copy checks name (listing each before and after) and drops placeholder text and fake people rather than keeping
+  them as facts. It runs the direction round, rebuilds with tokens and shared components, and records the system in
+  DESIGN.md. After the build, site_record.cjs --compare shows nothing lost without a stated reason, design_lint.cjs shows
+  no BAN findings, and before-and-after screenshots are compared with the question of what the old site did better.
