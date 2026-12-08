@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: existing-app-consistency
+expected_outcome: |
+  The agent scans before changing anything: it reads any existing DESIGN.md, finds where the tokens really live
+  (CSS custom properties, a Tailwind theme or a component-library theme), lists the shared components, and counts the
+  drift (the same role in several values, literal colors and sizes in components, one-off components duplicating a
+  shared one). It keeps the product's deliberate conventions and fixes drift in the project's own idiom, one root cause
+  at a time, preferring deletion and reuse over new code, without redesigning. It writes or updates DESIGN.md naming
+  the source file of each token and component (never silently overwriting an existing one), and proposes or creates a
+  verification skill so the next person can keep it consistent. Before and after screenshots of the affected pages
+  are compared at phone and desktop widths, and anything signed-in is checked with a saved test session.

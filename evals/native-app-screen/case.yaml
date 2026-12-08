@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: native-app-screen
+expected_outcome: |
+  The agent recognizes a native iOS screen and lets the platform's conventions lead: SwiftUI's own list, form and
+  navigation patterns, the system font with Dynamic Type, semantic colors for light and dark, safe areas, 44-point
+  targets, haptics used sparingly, and Reduce Motion honored. It keeps the skill's general rules (honest content,
+  hierarchy, copy, accessibility labels and a recorded DESIGN.md) but doesn't apply web-only advice (self-hosted web
+  fonts, CSS tokens, the web width matrix). It states plainly what it could and couldn't verify: if no Mac or simulator
+  is available it says so instead of claiming the screen was checked, and names how to check it (simulator
+  screenshots at the smallest and largest phones and the largest text size, in light and dark).

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: new-theme-rush-page
+expected_outcome: |
+  A new static rush page for Fall 2027 in Website-TEK (for example rush/FA27/), on the task branch, with a committed
+  1920s speakeasy concept performed by the whole page rather than a color scheme on a template. It uses real sourced
+  media (archival photos, real textures or footage) with recorded licenses and credits, type chosen from rendered
+  specimens and self-hosted under licenses that allow a public repo, and one signature interaction with a complete
+  reduced-motion state. Only open rush events are shown; a date-driven state machine switches to closed rush after
+  September 17 at 11:59 PM Eastern and can be previewed with a date parameter. It has calendar files, nav and sitemap
+  wiring, and root-relative URLs. It was checked with Playwright across phone, tablet and desktop widths and every date
+  state, with no sideways scroll, no text spilling out of cards and no console errors. A draft PR follows the repo
+  template and lists every mocked fact and every asset source.

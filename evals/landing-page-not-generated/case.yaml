@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: landing-page-not-generated
+expected_outcome: |
+  A single static page in a new folder with an authored concept drawn from the roastery's real material world (the
+  vintage drum roaster, burlap, beans, the market), built from legally usable real photography or texture found online
+  with credits and licenses recorded, type chosen from rendered specimens, tokens at :root, and none of the generated
+  look: no eyebrow labels, no icon card grids, no gradient text, no invented reviews, numbers or logos. Copy is honest
+  about what the business is. It was checked in a real browser at phone and desktop widths with reduced motion, with
+  screenshots read and fixes made.

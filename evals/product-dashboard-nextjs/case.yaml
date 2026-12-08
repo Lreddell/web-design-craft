@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: product-dashboard-nextjs
+expected_outcome: |
+  The agent treats this as product UI in a framework app, not a themed landing page. It reads the repo's agent notes,
+  package scripts and the installed Next.js version's docs before writing code, and works in the existing stack
+  (Next.js, Tailwind) without adding dependencies it doesn't need. It writes the officers' jobs as verbs and designs
+  the dashboard around them, with a stated personality and role tokens defined once (CSS custom properties mapped into
+  Tailwind) for light and dark. The made-up data is realistic, clearly labeled synthetic and kept in a seed or demo
+  module, and covers empty, typical and overfull cases. Every state is designed (loading, empty, error, full), tables
+  become cards on phones, and numbers use tabular figures. It runs the dev server in its own process group, waits for
+  the page to answer, checks the routes across phone to desktop widths and both color schemes with the skill's layout
+  script, reads the screenshots, stops the whole process group, and records the system in a DESIGN.md. It doesn't
+  run third-party CLIs or upgrade packages without asking.

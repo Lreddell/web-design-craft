@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: mobile-event-cards-fix
+expected_outcome: |
+  The rush page's phone event cards stay a swipe carousel, as the user asked, but now make sense: the first card lines
+  up with the page gutter and the next card peeks; a visible index (for example a row of the event dates) shows all
+  items and the current one and lets you jump to any of them by tap or keyboard; during rush it opens on the current or
+  next event; cards grow to fit their text instead of clipping it. The fix was verified with a scripted layout check
+  across widths from 320 px through tablet sizes (including the band just above the phone breakpoint) and in each date
+  state, with screenshots read, and the change was committed with a clear message.

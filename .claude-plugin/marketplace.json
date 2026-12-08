@@ -1,0 +1,21 @@
+{
+  "name": "lreddell",
+  "owner": {
+    "name": "Lreddell"
+  },
+  "metadata": {
+    "description": "Design, build and verify studio-quality sites and app interfaces.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "web-design-craft",
+      "description": "Design, build and verify interfaces that look made by a studio, not generated, and keep them consistent: brand and themed pages, product UI in web apps, with guidance for native, desktop and game UI. Real content, chosen type, spring motion, a recorded DESIGN.md, and Playwright checks across widths, states, roles and light and dark.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/web-design-craft"
+      ]
+    }
+  ]
+}
