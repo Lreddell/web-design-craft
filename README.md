@@ -27,10 +27,12 @@ npx skills add Lreddell/web-design-craft
 By hand: copy `skills/web-design-craft` into `~/.claude/skills/` to use it in every project, or
 into a project's `.claude/skills/`.
 
-Claude apps: zip the skill folder and add the zip as a custom skill.
+Claude apps: build the `.skill` file and add it as a custom skill. The apps accept at most 200
+files per skill, so the script merges each bundled skill into one file, word for word (a plain zip of
+the folder is about 280 files and is refused):
 
 ```bash
-cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__/*'
+python3 -I skills/web-design-craft/scripts/package_for_app.py --out .
 ```
 
 ## What it does

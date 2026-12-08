@@ -12,7 +12,10 @@ bundled skill for a separate one. Refresh them with `python3 -I scripts/update_p
 1. If the same skill is installed (the Skill tool lists it, for example `impeccable`,
    `emil:review-animations` or `better-interface`), invoke it there.
 2. Otherwise open `packs/<pack>/<skill>/UPSTREAM-SKILL.md`, read it in full, follow its process for
-   the step at hand, and read the reference files it links to for that step.
+   the step at hand, and read the reference files it links to for that step. The Claude apps take
+   at most 200 files per skill, so their package (`scripts/package_for_app.py`) merges each bundled
+   skill into its `UPSTREAM-SKILL.md`, word for word: there, a reference file is a section under a
+   line `=== FILE: <path> ===`.
 3. Some were written for other tools and mention their own commands and paths. Translate the paths
    (`.cursor/skills` is `.claude/skills` here). Don't run a pack's command-line tool, sign-in,
    hooks, telemetry or package installs without the user's OK: Impeccable's `impeccable` scripts

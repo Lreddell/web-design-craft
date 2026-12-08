@@ -70,7 +70,10 @@ it requires (**Required:**), and a phase isn't done until they've been used. To 
 1. If it's installed (the Skill tool lists it, for example `impeccable` or `emil:review-animations`),
    invoke it.
 2. Otherwise open `packs/<pack>/<skill>/UPSTREAM-SKILL.md`, read it in full, and follow its process
-   for the step at hand, reading the reference files it links to for that step.
+   for the step at hand, reading the reference files it links to for that step. In the Claude app's
+   package (built by `scripts/package_for_app.py`), a bundled skill's other files are sections of
+   its `UPSTREAM-SKILL.md`, each under a line `=== FILE: <path> ===`: when a named file isn't
+   there, search that `UPSTREAM-SKILL.md` for the path (`grep -n`) and read from that line.
 3. If the bundle is missing (an old copy of this skill), fetch it: `python3 -I scripts/update_packs.py`.
 
 They were written for other tools in places. Follow their method, translate their paths, and don't
@@ -365,6 +368,7 @@ scripts find Playwright through `_pw.cjs`: a global install, or the project you 
 | `site_record.cjs` | record a site's links, forms, fields, buttons, test hooks, handlers, headings, images and ids before a redesign; `--compare` lists what's lost | Playwright |
 | `palette_from_images.py` | the main colors of reference images, per image and merged, with a swatch sheet | numpy, Pillow |
 | `update_packs.py` | refresh the bundled skills from upstream (`--check` previews the changes) | |
+| `package_for_app.py` | build the `.skill` file for the Claude apps (at most 200 files: each bundled skill merged into its `UPSTREAM-SKILL.md`, word for word) | |
 
 ## References
 
