@@ -33,8 +33,6 @@ Claude apps: zip the skill folder and add the zip as a custom skill.
 cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__/*'
 ```
 
-While this repository is private, installing from it uses your own GitHub access.
-
 ## What it does
 
 - **Picks the track first**: a brand or themed page, product UI, a native, desktop or game
