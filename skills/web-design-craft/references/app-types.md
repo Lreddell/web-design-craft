@@ -65,7 +65,10 @@ real copy for empty, error and first-use states; icons from the one library the 
 screenshot full of "Lorem ipsum" and "John Doe" can't tell you whether the layout works.
 
 **Rules.** [design-rules.md](design-rules.md) section 13 (states, forms, tables, navigation,
-feedback, theming, numbers and dates, keyboard, performance), plus sections 2 to 7 and 12.
+feedback, theming, numbers and dates, keyboard, performance), plus sections 2 to 7 and 12. From
+the bundle: Vercel's `web-interface-guidelines` and `baseline-ui` before building; Jakub Krehel's
+`state-machine` to render every state and `break` to stress-test each component; Impeccable's
+`harden` (errors, i18n, edge cases), `onboard` (first run, empty states) and `optimize`.
 
 **Build in a framework.**
 - Tokens in one place: CSS custom properties, mapped into Tailwind's theme or the component
@@ -118,6 +121,10 @@ feedback, theming, numbers and dates, keyboard, performance), plus sections 2 to
   scripts when it has them; this skill's scripts add the layout matrix, not a replacement.
 
 ## 4. Native mobile apps
+
+Required from the bundle ([../packs/](../packs/README.md)): Impeccable's `reference/ios.md` or
+`reference/android.md`, `adapt.native.md` and `audit.native.md`, and for React Native or Expo,
+Emil Kowalski's `animate-expo` (its `npx expo install` steps add dependencies: ask first).
 
 - **Platform conventions lead**: Apple's Human Interface Guidelines and Material 3. Tab bars and
   back gestures, system controls before custom ones, sheets and navigation the platform's way.

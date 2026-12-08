@@ -1,6 +1,6 @@
 ---
 name: web-design-craft
-description: Design, build and verify interfaces that look made by a studio, not generated, and keep them consistent as they grow - brand and landing pages, themed event or recruitment microsites, portfolios, and product UI in web apps (dashboards, editors, settings, admin, onboarding), with guidance for native mobile, desktop and game UI. Covers an authored direction, real content and media, chosen type, restrained spring motion, a recorded design system (DESIGN.md), and Playwright-checked quality across widths, states, roles and light/dark. Use whenever the user asks to design, build, redesign, theme, polish or fix the look or layout of any page, screen or app, keep a product's design consistent, start a new site or app, wants it to not look AI-made, gives a reference to match, or attaches a moodboard or deck. Also for mobile, carousel, nav, form, photo and layout fixes. Use it for all TEK at IU web work (tekatiu.com / Website-TEK, rush pages, TEK Profiles), even small requests.
+description: Design, build and verify interfaces that look made by a studio, not generated, and keep them consistent as they grow - brand and landing pages, themed event microsites, portfolios, and product UI in web apps (dashboards, editors, settings), with guidance for native, desktop and game UI. Runs a full studio workflow (brief, references taken apart in a browser, a committed direction, real media, build, Playwright checks across widths, states, roles and light/dark, a recorded DESIGN.md) and requires the skills it bundles - Impeccable, Hallmark, Taste, frontend-design, Emil Kowalski's motion skills, Jakub Krehel's interface skills, Vercel's guidelines, Matt Pocock's grilling, and Cursor's deslop and verification skills. Use whenever the user asks to design, build, redesign, theme, polish or fix the look or layout of any page, screen or app, keep a design consistent, wants it to not look AI-made, gives a reference to match, or attaches a moodboard or deck. Use it for all TEK at IU web work, even small requests.
 ---
 
 # Web design craft
@@ -52,6 +52,25 @@ and version. Then read what that track needs:
 Not every phase applies to every job: name the ones you skip and why, in one line (a settings form
 needs no museum scans; it needs every state), and run the rest fully.
 
+## Required skills
+
+This workflow is built on other authors' skills, bundled whole in [packs/](packs/README.md) with
+their licenses. Using them is part of the process, not an option: each phase below names the ones
+it requires (**Required:**), and a phase isn't done until they've been used. To use one:
+
+1. If it's installed (the Skill tool lists it, for example `impeccable` or `emil:review-animations`),
+   invoke it.
+2. Otherwise open `packs/<pack>/<skill>/UPSTREAM-SKILL.md`, read it in full, and follow its process
+   for the step at hand, reading the reference files it links to for that step.
+3. If the bundle is missing (an old copy of this skill), fetch it: `python3 -I scripts/update_packs.py`.
+
+They were written for other tools in places. Follow their method, translate their paths, and don't
+run their command-line tools, sign-ins, hooks, telemetry or package installs without the user's OK.
+Authority, highest first: the user, the repository's rules, this skill's non-negotiables, then a
+pack. A pack's own scope holds (Hallmark is for new designs unless the user names it; Taste is for
+company and marketing sites). In the PR and the report, list each required skill you used and what
+it found or changed.
+
 ## Workflow
 
 Create a task per phase and keep it current. Phases 0 to 3 come before any page code. Small
@@ -73,6 +92,10 @@ and a QA matrix).
 - Existing site or app: read its DESIGN.md and its verification skill (`.claude/skills/verify-*`)
   first. If there's no DESIGN.md, scan the styles and token files and record the system before
   changing it ([references/design-system-memory.md](references/design-system-memory.md)).
+- **Required:** an open decision goes through `matt-pocock/grilling`. An existing product without a
+  DESIGN.md gets Impeccable's `document` (`packs/impeccable/impeccable/reference/document.md`); a new
+  one without product truth gets Impeccable's `init` (`reference/init.md`, method only: skip its
+  sign-in and CLI).
 
 Details: [references/intake-and-research.md](references/intake-and-research.md) sections 1 and 2.
 
@@ -96,9 +119,19 @@ Details: [references/intake-and-research.md](references/intake-and-research.md) 
   design and physical artifacts of the theme; for product UI, the best tools in the category and
   published design systems; for native, the platform guidelines. REA one or two properly. Study
   only: nothing ships from them.
-- Load the design skill packs (Impeccable craft floor and new-work, Hallmark, Taste, Emil
-  Kowalski, Vercel guidelines). [references/design-rules.md](references/design-rules.md) is the
-  distilled, tested version; fetch originals for depth (intake guide, section 7).
+- **Required:** take every reference apart with `jakub-krehel/explain-interface` (its
+  `read-the-system.md` and `find-the-effect.md`; `from-an-image.md` when you only have a picture).
+- **Required before deciding anything:** Impeccable (`UPSTREAM-SKILL.md`, then
+  `reference/craft-floor.md` and `reference/new-work.md`, plus `new-work-world.md` for a themed
+  world), `hallmark` (the Floor and its flow; new designs only) and `anthropic/frontend-design`.
+  Company and marketing sites add `taste/taste-skill`. Product UI adds
+  `vercel-web-interface-guidelines` and `ui-skills/baseline-ui`. Native adds Impeccable's
+  `reference/ios.md` or `reference/android.md`. [references/design-rules.md](references/design-rules.md)
+  is the tested summary of all of them; it doesn't replace reading them.
+- Search like the build did: [intake-and-research.md](references/intake-and-research.md) section 6
+  has the recipe (award galleries, the genre's best graphic design, physical artifacts, makers,
+  real venues, history sources, interaction demos, museum and archive collections, textures,
+  footage), with the searches that found the Casino Royale page's references.
 
 ### 3. Commit to a direction
 
@@ -115,6 +148,12 @@ Write a short art direction before building:
 
 Measure risky layout choices in the browser instead of guessing (the title width at each font
 stretch decided 112% over 125%). When torn between refined and committed, commit.
+
+**Required:** plan with Impeccable's `shape` (`reference/shape.md`) before code. Pick type with
+`jakub-krehel/better-typography` (`choosing-fonts.md`) and Impeccable's `typeset`; build the palette
+and tokens with `jakub-krehel/better-colors` (palette generation, token naming, contrast); set the
+grid with `jakub-krehel/better-layout` and Impeccable's `layout`. Torn between directions: render
+them with `jakub-krehel/variant` and choose by looking.
 
 Seed a short DESIGN.md from this direction (`assets/design-md-template.md`). For a new site or app,
 also write a PRODUCT.md if nothing in the repo states product truth. A themed section of a larger
@@ -167,6 +206,13 @@ Look at every intermediate. Details: [references/asset-pipeline.md](references/a
 - Patterns and code: [references/build-patterns.md](references/build-patterns.md) (static),
   [references/app-types.md](references/app-types.md) (frameworks, native, desktop, games). Rules:
   [references/design-rules.md](references/design-rules.md).
+- **Required:** before writing any animation, `emil-kowalski/emil-design-eng` and
+  `emil-kowalski/animate` (`animate-expo` for React Native and Expo), with
+  `jakub-krehel/better-motion`. Surfaces, icons and copy with `jakub-krehel/better-ui` and
+  `better-writing`; accessibility with `better-accessibility`. In product UI, render every state
+  with `jakub-krehel/state-machine` and stress-test each component with `break` before calling it
+  done, and run Impeccable's `harden`, `onboard` and `adapt` (`adapt.native.md` on native). From a
+  Figma file or a design image, build with `jakub-krehel/build-design`.
 
 ### 7. Verify, by script and by eye
 
@@ -188,13 +234,22 @@ Then look: first screens, each section, each state, zoomed details, motion frame
 `design:design-critique` on the screenshots when it's installed (otherwise critique them against
 design-rules.md yourself) and fix what it finds.
 
-Then the review passes, in a fresh context where you can:
+Then the review passes, in a fresh context where you can. **Required, all of them:**
 
-- an interface review in domain order, with evidence for each finding and the cheapest fix
-- a motion review
-- a deslop cleanup of the diff and a strict structure review (Claude Code's `simplify` and
-  `code-review`)
-- the project's own tests, typecheck, linters and screenshot scripts
+1. `jakub-krehel/better-interface` on the screens (`interface-review` for a branch, PR or diff):
+   domain order, evidence for each finding, the cheapest fix.
+2. Impeccable's `critique` (heuristic scoring) and `audit` (accessibility, performance,
+   responsive; `audit.native.md` on native), then its refine command for what they find: `bolder`,
+   `quieter`, `distill`, `clarify`, `colorize`, `delight` or `optimize`. Finish with `polish`.
+3. `emil-kowalski/review-animations` on every motion, and `remove-animations` for what shouldn't move.
+4. `vercel-web-interface-guidelines` as the final checklist, in its output format.
+5. `cursor/deslop` on the diff, then `cursor/thermo-nuclear-code-quality-review` on its structure
+   (Claude Code's `simplify` and `code-review` run the same passes).
+6. `design:design-critique` on the screenshots when it's installed (the build used it on the phone
+   layout).
+7. The project's own tests, typecheck, linters and screenshot scripts.
+
+For a growing app, also `matt-pocock/improve-codebase-architecture` when a change restructures code.
 
 Third-party CLIs such as `npx impeccable detect` run only with the user's OK. Loop until clean.
 Playbook, review passes and known bugs: [references/qa-playbook.md](references/qa-playbook.md).
@@ -209,15 +264,19 @@ Playbook, review passes and known bugs: [references/qa-playbook.md](references/q
   - deliberate design exceptions
   - how to preview states
   - what was checked
-- Record the system: rewrite DESIGN.md from the shipped code. For a site or app you'll maintain,
-  create or update its verification skill (launch, doctor, drive, evidence, cleanup, feature map)
-  from `assets/verify-skill-template.md`, and run it once.
+- Record the system: rewrite DESIGN.md from the shipped code with Impeccable's `document`, and use
+  its `extract` once a pattern repeats three times. For a site or app you'll maintain, create its
+  verification skill with `cursor/create-verification-skill` (or update it with
+  `maintain-verification-skill`), shaped like `assets/verify-skill-template.md`, and run it once.
 - Stop what you started (a dev server's whole process group) and delete saved sessions.
 - Send the user 2x screenshots of what changed, on the device they care about.
-- Report briefly: what changed, what you verified, what's mocked, what they must do by hand later.
+- Report briefly: what changed, what you verified, what's mocked, which required skills you used
+  and what each found, and what they must do by hand later.
 
 ### Follow-up requests
 
+- Follow-ups run the required skills of every phase they touch: a carousel fix still gets
+  `better-layout`, `better-motion`, `emil-design-eng`, `state-machine` and the phase 7 reviews.
 - Keep the world consistent: read its DESIGN.md, reuse its tokens, fonts, components and
   materials. Update the DESIGN.md when the system changes, and the verification skill's feature
   map when a feature does.
@@ -265,6 +324,7 @@ scripts find Playwright through `_pw.cjs`: a global install, or the project you 
 | `loop_video.sh` | seamless crossfaded loop, encoded to AV1 WebM, H.264 MP4 and a poster | ffmpeg |
 | `subset_font.py` | Latin subset or a one-word static instance of a variable font, as WOFF2 | fontTools, brotli |
 | `make_ics.py` | add-to-calendar files from an events JSON (UTC, folded, escaped) | |
+| `update_packs.py` | refresh the bundled skills from upstream (`--check` previews the changes) | |
 
 ## References
 
@@ -280,6 +340,7 @@ scripts find Playwright through `_pw.cjs`: a global install, or the project you 
 | [build-patterns.md](references/build-patterns.md) | phase 6, static pages: architecture, state machine, springs, carousel, site wiring |
 | [qa-playbook.md](references/qa-playbook.md) | phase 7: running it, matrix, checks, signed-in apps, critique, review passes, bugs already seen |
 | [design-system-memory.md](references/design-system-memory.md) | new and existing sites and apps, follow-ups: PRODUCT.md, DESIGN.md, token sources, verification skills, consistency across a family of products |
+| [packs/README.md](packs/README.md) | the bundled skills: where each came from, its license, and the phase that requires it |
 
 Templates in `assets/`: `design-md-template.md` (a site's, app's or theme's DESIGN.md) and
 `verify-skill-template.md` (a project's verification skill, static site or app).

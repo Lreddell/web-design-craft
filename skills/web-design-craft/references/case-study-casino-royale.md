@@ -13,6 +13,7 @@ decisions; build the next theme its own way.
 7. Decisions worth copying
 8. Follow-ups and what they taught
 9. Final file tree
+10. By the numbers
 
 ## 1. The ask
 
@@ -125,3 +126,24 @@ rush/SP27/
   calendar/     the-deal, poker-night, raise-the-stakes, the-showdown, the-final-hand, all-in, tek-spring-rush-2027 (.ics)
 site.css        RUSH LINK block (themed nav card)
 ```
+
+## 10. By the numbers
+
+How much work this bar took, counted from the session's transcript up to the request to turn it
+into a skill (the page, the themed nav card, the interest form, the phone carousel and the new
+chapter photo):
+
+- 14 web searches, of the kinds in [intake-and-research.md](intake-and-research.md) section 6,
+  and 57 outside hosts probed or used (references, museums and archives, stock media, fonts, the
+  design skill repositories)
+- 159 images and screenshots read by eye: moodboard pins, deck slides, candidate scans and
+  photos, font specimens, contact sheets, motion frames, and the page at every width and state
+- about 380 shell commands: fetching, processing assets, serving, and scripted checks in a real
+  browser
+- 13 tasks, one per phase and follow-up, kept current
+- `design:design-critique` run on the phone layout of the nights, which found the carousel's
+  missing position, its opening on a played card and its first card cut off at the edge
+- the user's corrections, each of which became a rule: make the carousel work rather than swap it
+  for a list, keep the Rush link outside the phone menu, use the best of three photos
+
+A request of this size that ends after a handful of screenshots hasn't been looked at enough.

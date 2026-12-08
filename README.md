@@ -40,6 +40,10 @@ cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__
 - **Runs one process**: read the repo's rules, write a brief, study references in a real browser,
   commit to a direction, source real content and media, build in the project's own stack, verify
   by script and by eye, and record the system.
+- **Requires the skills it's built on**: Impeccable, Hallmark, Taste, frontend-design, Emil
+  Kowalski's motion skills, Jakub Krehel's interface skills, Vercel's guidelines, Matt Pocock's
+  grilling and Cursor's code and verification skills are bundled, and each phase names the ones it
+  must use.
 - **Holds a quality bar with exact values**: type chosen from rendered specimens, color roles in
   light and dark, layout, spring motion with easing and durations, accessibility, copy, and for
   product UI every state, forms, tables and navigation.
@@ -55,6 +59,7 @@ cd skills && zip -r ../web-design-craft.skill web-design-craft -x '*/__pycache__
 | `skills/web-design-craft/references/` | app types, intake and research, design rules, media sourcing, the asset pipeline, build patterns, the QA playbook, design-system memory, the case study, and the context of the project it was built on |
 | `skills/web-design-craft/scripts/` | Playwright checks (a layout matrix across widths, states, roles and color schemes; screenshots; motion frames; signed-in sessions) and asset tools (Wikimedia Commons search, contact sheets, font specimens and subsets, seamless textures, halftones, video loops, calendar files) |
 | `skills/web-design-craft/assets/` | templates for a `DESIGN.md` and for a project's verification skill |
+| `skills/web-design-craft/packs/` | the 33 skills it's built on, bundled whole with their licenses, and a script to refresh them |
 | `evals/` | test cases for `claude plugin eval` |
 
 The Node scripts find Playwright wherever it's installed, globally or in the project you run them
@@ -73,7 +78,11 @@ claude plugin eval .
 
 ## Sources
 
-Built on other people's skills. What each contributed, and where it lives here:
+Built on other people's skills. Every skill below except Cloudflare's oxlint-config is bundled
+whole in [`skills/web-design-craft/packs/`](skills/web-design-craft/packs/README.md), unchanged
+apart from renaming each `SKILL.md` to `UPSTREAM-SKILL.md`, with its license. The workflow requires
+each one at a set step (the packs index lists which), so an agent uses the originals, not only the
+summary. What each contributed, and where it lives here:
 
 | Skill | What this skill took from it | Where |
 |---|---|---|
@@ -93,4 +102,5 @@ Built on other people's skills. What each contributed, and where it lives here:
 
 ## License
 
-[MIT](LICENSE)
+This skill's own files are [MIT](LICENSE). The bundled skills in `packs/` keep their own licenses
+(MIT or Apache-2.0), included in each pack's folder.

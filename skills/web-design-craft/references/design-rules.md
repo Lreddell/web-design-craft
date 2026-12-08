@@ -5,8 +5,9 @@ design skill packs TEK's redesign plan cites: Impeccable (pbakaus/impeccable: cr
 new-work flow), Hallmark (Nutlope/hallmark: the Floor), Taste (Leonxlnx/taste-skill: house rules),
 Emil Kowalski's design-engineering skill (emilkowalski/skills), Vercel's Web Interface Guidelines
 (vercel-labs/web-interface-guidelines), ui-skills baseline (ibelick/ui-skills) and Anthropic's
-frontend-design skill. Paraphrased and tested here; fetch the originals for depth
-([intake-and-research.md](intake-and-research.md) section 7).
+frontend-design skill. This file is the tested summary. The originals are bundled whole in
+[../packs/](../packs/README.md), and SKILL.md requires reading them at each phase: this summary
+doesn't replace them.
 
 A repo's own DESIGN.md wins over this file for that repo's own pages. A themed page may
 deliberately leave the site's look (TEK's rush pages do) but never its contrast, focus,

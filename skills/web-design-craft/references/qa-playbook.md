@@ -144,6 +144,12 @@ with no count, opened on a played card, and was cut off at the left edge.
 
 ## 7. Review passes: interface, motion, code, linters
 
+Each pass follows its bundled skill in [../packs/](../packs/README.md), and SKILL.md phase 7
+requires all of them: `jakub-krehel/better-interface` (or `interface-review` for a diff),
+Impeccable's `critique`, `audit` and `polish`, `emil-kowalski/review-animations`, Vercel's
+`web-interface-guidelines`, `cursor/deslop` and `cursor/thermo-nuclear-code-quality-review`. The
+summary below is what those passes check; read the skill itself when you run the pass.
+
 Run these after the page works, ideally in a fresh context (a subagent or a new session) so the
 reviewer isn't anchored to the build:
 

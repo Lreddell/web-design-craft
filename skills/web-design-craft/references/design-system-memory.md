@@ -6,6 +6,10 @@ create- and maintain-verification-skill pair (cursor/plugins, pstack), the bette
 (jakubkrehel/skills), the deslop and thermo-nuclear review skills (cursor/plugins), and Matt
 Pocock's grilling and improve-codebase-architecture skills (mattpocock/skills).
 
+The skills named above are bundled whole in [../packs/](../packs/README.md): Impeccable's
+`init`, `document` and `extract`, and Cursor's `create-verification-skill` and
+`maintain-verification-skill` are the ones to follow when you write these files.
+
 Two documents carry a project's memory, and one skill carries its verification:
 
 | File | Holds | Who writes it |

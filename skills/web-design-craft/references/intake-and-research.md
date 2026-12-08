@@ -11,8 +11,8 @@ any project; the app-specific parts are marked.
 3. Decks (PPTX) and documents
 4. Moodboards (Pinterest exports, image dumps)
 5. The example site: reverse-engineer it (REA)
-6. Finding more references
-7. Loading the design skill packs
+6. Finding more references: the research recipe
+7. The bundled design skills
 8. Write the brief
 
 ## 1. Take stock of what you were given
@@ -146,17 +146,29 @@ and on phones a separate stacked list of the same event cards. Its lesson was th
 Headless Chrome needs `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` for
 WebGL scenes (both scripts pass them).
 
-## 6. Finding more references
+## 6. Finding more references: the research recipe
 
-Search for the theme's real-world craft, not for "casino website template":
+Search for the theme's real-world craft, never for "<theme> website template". The Casino Royale
+build ran fourteen searches of the kinds below and lined up a list of candidate sites to study.
+Run every kind that fits the brief, keep a note of what each search turned up, and open the
+results in a real browser.
 
-- award galleries: `awwwards casino website design playing cards interaction site of the day`
-  (found SSSolitaire, a collage card game with mask-rise type)
-- the genre's best graphics: `Casino Royale 2006 opening title sequence ... design analysis`
-  (Art of the Title has stills and a contact sheet; study only, never ship film imagery)
-- physical artifacts: `vintage blackjack table felt layout printed text "pays 3 to 2"` (gave the
-  printed arc text and pips on the hero table)
-- makers in the niche: `best playing card deck websites design theory11 art of play`
+| Kind | Search for | Casino Royale: the searches and what they gave |
+|---|---|---|
+| Award galleries | `awwwards <theme> website <motif> interaction site of the day` | `awwwards casino website design playing cards interaction site of the day`: SSSolitaire, a collage card game with mask-rise type, taken apart in a browser |
+| The genre's best graphic design | `<film, show or event> opening title sequence <designer> design analysis` | `Casino Royale 2006 opening title sequence Daniel Kleinman playing card graphics design analysis`: Art of the Title's stills and contact sheet (study only; never ship film imagery) |
+| Physical artifacts and their printed text | `vintage <object> layout printed text "<exact phrase>" typography design` | `vintage blackjack table felt layout printed text "pays 3 to 2" typography design`: the printed arcs that became the hero table's gold print |
+| Makers in the niche | `best <object> websites design <maker> <maker> <interaction>` | `best playing card deck websites design theory11 art of play card fan hover interaction`: card fans and hovers |
+| Museum and archive collections | `<museum> <collection> <object> <era> "<maker>" open access`; `wikimedia commons public domain <century> <object> <category>`; `Library of Congress photochrom <place> <decade>` | searched the Met's playing-card collection (Burdick, through its collection API) and Commons; used the Cooper Hewitt's public-domain 1900 Piatnik deck (the dealt hand), the Library of Congress photochrom of Monte Carlo's gambling room (the Salon) and a CC BY-SA chip photo from Commons |
+| Material textures | `<material> texture close up photo` on Pexels and Unsplash, and nearby materials | felt, red velvet and billiard cloth searches: a Pexels felt photo, recolored into the three felts |
+| Footage | `pexels video <action> slow motion dark`; `pexels photo <object> top view close up`; Mixkit | searched Pexels; used Mixkit clips (cardistry, a poker chip, roulette seen from the wheel) cut into the reels |
+| Candidates to study | the real venues and brands of the theme's world, history and collector sites, technique galleries | lined up and checked in one batch: Monte-Carlo SBM, Fontainebleau, Circa, El Cortez and the Neon Museum (real signage and materials; never their marks), World of Playing Cards (its art-and-design and collectable-deck pages), theory11, and Codrops for interaction techniques |
+
+Probe each host before planning around it (many block bots; table in
+[media-sourcing.md](media-sourcing.md)), in one batch with a short timeout. Take one or two
+references apart properly (section 5, with `jakub-krehel/explain-interface` from the packs) and
+skim the rest from screenshots. Then look at what you found: the Casino Royale build read 167
+images and screenshots by eye, and the looking is where its decisions came from.
 
 For product UI, references are products, not themes: two or three of the best tools in the
 category and the jobs they make easy (study their public pages, docs and changelogs; galleries that
@@ -165,59 +177,46 @@ Primer, Shopify Polaris, IBM Carbon, Atlassian, GOV.UK (forms and errors). For n
 platform guidelines first: Apple's Human Interface Guidelines and Material 3. Patterns from them
 are fair to learn from; their look isn't yours to copy.
 
-Probe reachability before planning around a host (many block bots): see the table in
-[media-sourcing.md](media-sourcing.md). REA one or two references properly (section 5); skim the
-rest from screenshots.
+## 7. The bundled design skills
 
-## 7. Loading the design skill packs
+The skills this workflow was built on are bundled whole in [../packs/](../packs/README.md), each
+with its license, and SKILL.md requires them phase by phase. They started as the packs TEK
+Profiles' redesign plan named (Impeccable, Hallmark, Taste, Emil Kowalski, Vercel's guidelines,
+ui-skills, Anthropic's frontend-design), joined by the skills from the video on AI slop (Jakub
+Krehel's interface skills, Cursor's deslop, thermo-nuclear and verification skills, Matt Pocock's
+grilling and improve-codebase-architecture). The build read them before deciding anything; so
+does the workflow now.
 
-TEK Profiles' redesign plan names the packs it was built from. Read them at the start of design
-work; [design-rules.md](design-rules.md) is the distilled version, and the originals are worth
-re-fetching for depth or updates. Discover current paths with jsDelivr's listing API, then fetch
-from raw.githubusercontent.com (jsDelivr's CDN paths 404ed for some repos):
-
-```bash
-curl -sS "https://data.jsdelivr.com/v1/packages/gh/pbakaus/impeccable@main?structure=flat" -o imp.json
-python3 -I -c "import json;print('\n'.join(f['name'] for f in json.load(open('imp.json'))['files'] if f['name'].endswith('.md')))"
-R=https://raw.githubusercontent.com
-curl -sS -f "$R/pbakaus/impeccable/main/.claude/skills/impeccable/SKILL.md" -o impeccable/SKILL.md
-for f in craft-floor craft foundations new-work typeset layout animate polish audit critique-rubric; do
-  curl -sS -f "$R/pbakaus/impeccable/main/.claude/skills/impeccable/reference/$f.md" -o impeccable/$f.md; done
-curl -sS -f "$R/Nutlope/hallmark/main/skills/hallmark/SKILL.md" -o hallmark.md
-curl -sS -f "$R/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md" -o taste.md
-curl -sS -f "$R/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md" -o emil-design-eng.md
-curl -sS -f "$R/vercel-labs/web-interface-guidelines/main/command.md" -o vercel-wig.md
-curl -sS -f "$R/ibelick/ui-skills/main/skills/baseline-ui/SKILL.md" -o baseline-ui.md
-cat /mnt/skills/public/frontend-design/SKILL.md 2>/dev/null   # Anthropic's frontend-design, if present
-```
-
-Paths move between releases (Impeccable's moved from `frontend-design/` to `impeccable/`; Matt
-Pocock's skills moved under `skills/<area>/`); if a path 404s, list the repo again (jsDelivr's
-listing can lag the repo by days; the README is current) or read the skill's page on skills.sh.
-Raw GitHub rate-limits bursts (HTTP 429): pause and retry.
-
-Most useful, in order: Impeccable `craft-floor.md` and `new-work.md`, Hallmark's Floor, Emil's
-easing and duration tables, Vercel's guidelines, Taste's house rules. Then, by job:
-
-| Job | Skill pack | Use |
+| Job | Bundled skill | When |
 |---|---|---|
-| find a direction, critique, steer | Impeccable (pbakaus/impeccable): `shape`, `critique`, `audit`, `bolder`, `quieter`, `distill`, `polish`, `harden` | before and after building; `init` and `document` write PRODUCT.md and DESIGN.md |
-| refine with exact values | better-interface pack (jakubkrehel/skills): `better-interface` runs `better-accessibility`, `-layout`, `-writing`, `-typography`, `-colors`, `-ui`, `-motion` into one ranked report; `interface-review` for a branch or PR; `explain-interface` for REA; `state-machine`, `variant`, `break` to render every state, try variants, stress-test | after the direction is set |
-| motion | Emil Kowalski (emilkowalski/skills): `emil-design-eng`, `animate`, `review-animations`, `find-animation-opportunities`, `remove-animations` | after the design holds |
-| code quality | cursor/plugins: `deslop` (clean a diff), `thermo-nuclear-code-quality-review` (strict structure review) | after building, in a fresh context |
-| verification | cursor/plugins pstack: `create-verification-skill`, `maintain-verification-skill` | once per maintained project, then periodically |
-| planning and structure | mattpocock/skills: `grilling` (interview in rounds with recommended answers), `improve-codebase-architecture` (growing apps) | before big work; for large codebases |
+| find a direction, critique, steer | `impeccable`: `shape`, `critique`, `audit`, `bolder`, `quieter`, `distill`, `polish`, `harden`, `onboard`, `adapt`; `init` and `document` write PRODUCT.md and DESIGN.md | before and after building |
+| the floor and the flow for new pages | `hallmark`; `taste-skill` for company sites; `frontend-design` | before the direction |
+| refine with exact values | `better-interface` runs `better-accessibility`, `-layout`, `-writing`, `-typography`, `-colors`, `-ui`, `-motion` into one ranked report; `interface-review` for a branch or PR; `explain-interface` to take references apart; `state-machine`, `variant`, `break` to render every state, try variants, stress-test | from direction to review |
+| motion | `emil-design-eng`, `animate`, `animate-expo`, `review-animations`, `find-animation-opportunities`, `remove-animations`, `improve-animations` | before writing motion, and in review |
+| interface rules | `web-interface-guidelines` (Vercel), `baseline-ui` | product UI, and the final checklist |
+| code quality | `deslop` (clean a diff), `thermo-nuclear-code-quality-review` (strict structure review) | after building, in a fresh context |
+| verification | `create-verification-skill`, `maintain-verification-skill` | once per maintained project, then as features change |
+| planning and structure | `grilling` (questions in rounds with recommended answers), `improve-codebase-architecture` (growing apps) | before big work; for large codebases |
 
-The video-tested order for UI: Impeccable to find the design, the better-interface skills to
-refine it, then Emil's skills to give it motion. The distilled rules from all of these are in
-[design-rules.md](design-rules.md) and [design-system-memory.md](design-system-memory.md).
+The order for UI that the video recommended and the build followed: Impeccable to find the design,
+the better-interface skills to refine it, then Emil's skills to give it motion.
+[design-rules.md](design-rules.md) and [design-system-memory.md](design-system-memory.md) are the
+tested summaries; they don't replace reading the skills.
+
+Refreshing the bundle: `python3 -I scripts/update_packs.py --check` shows what changed upstream;
+without `--check` it replaces the packs. Paths move between releases (Impeccable moved from
+`frontend-design/` to `impeccable/`, Matt Pocock's skills moved under `skills/<area>/`, ui-skills
+moved to `ibelick/skills`): when one 404s, find the new path in that repository's README and update
+`packs/sources.json`. jsDelivr's listing API can lag a repository by days. Raw GitHub rate-limits
+bursts (HTTP 429): the script pauses and retries.
 
 Installed skills worth invoking during the work, when they're there: `design:design-critique`
-(structured critique of screenshots before you call a layout done), `design:ux-copy` (button,
-error and empty-state wording), `design:accessibility-review` (WCAG pass), `design:design-system`
-(audit tokens and components in an existing app), `dataviz` (charts, stat tiles, dashboards),
-`anthropic-skills:pptx` (decks), and the Figma connector when a design lives in Figma. Skill names
-differ between setups: check what's installed and say what you used.
+(structured critique of screenshots before you call a layout done; the build ran it on the phone
+layout of the nights), `design:ux-copy` (button, error and empty-state wording),
+`design:accessibility-review` (WCAG pass), `design:design-system` (audit tokens and components in
+an existing app), `dataviz` (charts, stat tiles, dashboards), `anthropic-skills:pptx` (decks), and
+the Figma connector when a design lives in Figma. Skill names differ between setups: check what's
+installed and say what you used.
 
 ## 8. Write the brief
 

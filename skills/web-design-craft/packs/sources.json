@@ -1,0 +1,251 @@
+[
+ {
+  "pack": "impeccable",
+  "repo": "pbakaus/impeccable",
+  "license": "Apache-2.0",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "impeccable",
+    "path": ".claude/skills/impeccable/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "hallmark",
+  "repo": "Nutlope/hallmark",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "hallmark",
+    "path": "skills/hallmark/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "taste",
+  "repo": "Leonxlnx/taste-skill",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "taste-skill",
+    "path": "skills/taste-skill/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "emil-kowalski",
+  "repo": "emilkowalski/skills",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "emil-design-eng",
+    "path": "skills/emil-design-eng/SKILL.md"
+   },
+   {
+    "name": "animate",
+    "path": "skills/animate/SKILL.md"
+   },
+   {
+    "name": "animate-expo",
+    "path": "skills/animate-expo/SKILL.md"
+   },
+   {
+    "name": "review-animations",
+    "path": "skills/review-animations/SKILL.md"
+   },
+   {
+    "name": "improve-animations",
+    "path": "skills/improve-animations/SKILL.md"
+   },
+   {
+    "name": "find-animation-opportunities",
+    "path": "skills/find-animation-opportunities/SKILL.md"
+   },
+   {
+    "name": "remove-animations",
+    "path": "skills/remove-animations/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "jakub-krehel",
+  "repo": "jakubkrehel/skills",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "better-interface",
+    "path": "skills/better-interface/SKILL.md"
+   },
+   {
+    "name": "better-accessibility",
+    "path": "skills/better-accessibility/SKILL.md"
+   },
+   {
+    "name": "better-layout",
+    "path": "skills/better-layout/SKILL.md"
+   },
+   {
+    "name": "better-writing",
+    "path": "skills/better-writing/SKILL.md"
+   },
+   {
+    "name": "better-typography",
+    "path": "skills/better-typography/SKILL.md"
+   },
+   {
+    "name": "better-colors",
+    "path": "skills/better-colors/SKILL.md"
+   },
+   {
+    "name": "better-ui",
+    "path": "skills/better-ui/SKILL.md"
+   },
+   {
+    "name": "better-motion",
+    "path": "skills/better-motion/SKILL.md"
+   },
+   {
+    "name": "interface-review",
+    "path": "skills/interface-review/SKILL.md"
+   },
+   {
+    "name": "explain-interface",
+    "path": "skills/explain-interface/SKILL.md"
+   },
+   {
+    "name": "break",
+    "path": "skills/break/SKILL.md"
+   },
+   {
+    "name": "state-machine",
+    "path": "skills/state-machine/SKILL.md"
+   },
+   {
+    "name": "variant",
+    "path": "skills/variant/SKILL.md"
+   },
+   {
+    "name": "build-design",
+    "path": "skills/build-design/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "vercel-web-interface-guidelines",
+  "repo": "vercel-labs/web-interface-guidelines",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "web-interface-guidelines",
+    "path": "command.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "ui-skills",
+  "repo": "ibelick/skills",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "baseline-ui",
+    "path": "skills/baseline-ui/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "matt-pocock",
+  "repo": "mattpocock/skills",
+  "license": "MIT",
+  "license_paths": [
+   "LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "grilling",
+    "path": "skills/productivity/grilling/SKILL.md"
+   },
+   {
+    "name": "improve-codebase-architecture",
+    "path": "skills/engineering/improve-codebase-architecture/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ },
+ {
+  "pack": "cursor",
+  "repo": "cursor/plugins",
+  "license": "MIT",
+  "license_paths": [
+   "cursor-team-kit/LICENSE",
+   "pstack/LICENSE",
+   "thermos/LICENSE"
+  ],
+  "skills": [
+   {
+    "name": "deslop",
+    "path": "cursor-team-kit/skills/deslop/SKILL.md"
+   },
+   {
+    "name": "thermo-nuclear-code-quality-review",
+    "path": "thermos/skills/thermo-nuclear-code-quality-review/SKILL.md"
+   },
+   {
+    "name": "create-verification-skill",
+    "path": "pstack/skills/create-verification-skill/SKILL.md"
+   },
+   {
+    "name": "maintain-verification-skill",
+    "path": "pstack/skills/maintain-verification-skill/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08",
+  "license_names": {
+   "cursor-team-kit/LICENSE": "LICENSE-cursor-team-kit",
+   "pstack/LICENSE": "LICENSE-pstack",
+   "thermos/LICENSE": "LICENSE-thermos"
+  }
+ },
+ {
+  "pack": "anthropic",
+  "repo": "anthropics/skills",
+  "license": "Apache-2.0",
+  "license_paths": [
+   "skills/frontend-design/LICENSE.txt"
+  ],
+  "skills": [
+   {
+    "name": "frontend-design",
+    "path": "skills/frontend-design/SKILL.md"
+   }
+  ],
+  "fetched": "2026-12-08"
+ }
+]
