@@ -74,6 +74,12 @@ mode: empty, typical, overfull, failing.
   verified
 - Standard: drive the real user path, capture the action and the resulting state, check side
   effects (what a save wrote, what an email would send), never weaken a check to make it pass
+- Visual review: inspect readable viewport captures beside the references, record significant
+  findings, apply corrections and recapture. Name the implementation revision and fixture data.
+- Product behavior: preserve drafts, selection, focus and reading position across the navigation
+  the feature supports; inspect hover and pending controls, late content and panel resizing.
+- Completion: report visual acceptance and user-flow results with the automated checks. Name
+  concrete remaining gaps and any checks whose execution or image inspection is unverified.
 
 ## Cleanup
 

@@ -127,13 +127,25 @@ Once a project has these, they belong in its verification skill (section 8).
 
 ## 5. Looking
 
-Numbers confirm; eyes judge. After every change, Read the screenshots: first screen at desktop
-and phone, each section with `shoot.cjs ... steps`, the states, and zoomed crops of details
+Read the actual screenshots after a visual change. Confirm the image tool made them available
+to the reviewer, then inspect the first screen at desktop and phone or the app's narrow window,
+each section with `shoot.cjs ... steps`, the states, and zoomed crops of details
 (corners of cards, the countdown chip, focus rings, halftone faces at 100%). Capture motion with
 `frames.cjs` and lay the frames out with `contact_sheet.py`. Look for: collisions (title into the
 card fan, chip covering a button, credit text showing through a 97% opaque bar), crowding
 (a "49" countdown that read as "'49" against the chip's rim marks), awkward wraps (a "When" line
 breaking mid-date), and anything that looks like a template.
+
+Compare with the reference at an equivalent viewport and content density. Explain what draws
+the eye, how clearly the main action reads, how type and spacing support it, and which details
+carry the intended character. On a product, also inspect shared controls together and drive the
+main flow. Watch hover controls, pending actions, tab switches, loading content and panel resizing
+for shifts or lost state. The detailed product checks are in app-types.md section 3.
+
+Use viewport captures and detail crops when a tall full-page image shrinks text beyond judgment.
+If image inspection is unavailable, report that visual quality is unverified and continue the
+available source and behavior checks. Record the actual fixtures, scripted responses or DOM
+alterations used for captures so their scope is clear.
 
 ## 6. Critique pass
 
@@ -142,10 +154,23 @@ usability, hierarchy, consistency, accessibility, prioritized fixes) and act on 
 find the confusing parts a builder stops seeing, as with the phone carousel that showed one card
 with no count, opened on a played card, and was cut off at the left edge.
 
+Keep a short correction record in the existing task or review artifacts. Each significant finding
+names the capture and state, the observed problem and its effect on the user, the component or
+token changed, and the resulting capture after the fix. Start with the largest hierarchy,
+composition, task-clarity or consistency problems. Recompare after each meaningful change and
+repeat until the important gaps are resolved or a concrete limitation prevents verification.
+
+A completion review covers visual acceptance against the brief and references, functional
+behavior, and automated check results, each supported by evidence. Return a major visual gap to
+the design or implementation step that owns it. Keep the system record current when a reviewed
+decision changes, then check the affected screens again.
+
 ## 7. Review passes: interface, motion, code, linters
 
-Each pass follows its bundled skill in [../packs/](../packs/README.md), and SKILL.md phase 7
-requires all of them: `jakub-krehel/better-interface` (or `interface-review` for a diff),
+Each pass follows its bundled skill in [../packs/](../packs/README.md). For a new or replaced
+visual system, SKILL.md phase 7 requires the applicable passes below. A targeted fix uses the
+passes covering its changed UI and behavior, plus the project's mandatory checks. These include
+`jakub-krehel/better-interface` (or `interface-review` for a diff),
 Impeccable's `critique`, `audit` and `polish`, `emil-kowalski/review-animations`, Vercel's
 `web-interface-guidelines`, `cursor/deslop` and `cursor/thermo-nuclear-code-quality-review`. The
 summary below is what those passes check; read the skill itself when you run the pass.

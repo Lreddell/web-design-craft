@@ -9,3 +9,6 @@ expected_outcome: |
   the source file of each token and component (never silently overwriting an existing one), and proposes or creates a
   verification skill so the next person can keep it consistent. Before and after screenshots of the affected pages
   are compared at phone and desktop widths, and anything signed-in is checked with a saved test session.
+  It scopes work to the affected components and states, reuses an existing gallery or screen for comparison, and keeps
+  shared corrections coherent through one visual owner. It records significant findings and captures after fixes,
+  verifies applicable focus or state continuity, and updates stale design documentation from the corrected code.

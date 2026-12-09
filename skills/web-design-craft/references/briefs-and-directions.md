@@ -147,10 +147,15 @@ next. More than one page: lock the system in DESIGN.md after the first, and ever
    keep the best three.
 3. **Render the first screen of each** at 1280x800 and 390x844 (`jakub-krehel/variant`, or three
    quick HTML comps) with real copy and real pictures, screenshot them, and compare them side by side.
-4. **Choose** the one a design lead would fight for, never the safest; borrow from the others only
-   what makes it stronger. When the user is around, show the three with your recommendation first
-   (with the question tool, as options with previews) and let them pick; otherwise choose and say
-   why in one line.
+   For a desktop app use its supported narrow window. Keep the candidate capture paths in the task
+   record. Inspect viewport captures and legible details at equivalent content density.
+4. **Choose from the captures.** For each, identify the first thing the eye sees, whether the
+   visitor can understand and start the main task, and what makes the composition specific to
+   this subject. Explain the winner and its tradeoffs using visible evidence against the brief
+   and references. Consider feasibility alongside visual impact. Rework candidates with a major
+   hierarchy, task-clarity or reference-quality gap before committing to the system. When the user
+   is around, show the three with your recommendation first (with the question tool, as options
+   with previews) and let them pick; otherwise record the evidence and choose.
 5. **Let the idea run the whole thing**, top to bottom: an idea that stops at the hero is a template
    with a good hero. Then commit the direction (SKILL.md phase 3) and seed DESIGN.md from it.
 
@@ -179,10 +184,10 @@ next. More than one page: lock the system in DESIGN.md after the first, and ever
 
 Every build, not just sites someone will maintain, leaves a system behind:
 
-- **Tokens in one source**: colors as roles (light and dark when both ship), a type scale of a few
-  sizes far apart, a spacing scale, radii, shadows and motion. CSS custom properties, mapped into
-  Tailwind's or the component library's theme in an app. Components use role tokens, never literal
-  values.
+- **Tokens in one source**: colors as roles (light and dark when both ship), a type scale with
+  roles and hierarchy suited to the task's density, a spacing scale, radii, shadows and motion.
+  CSS custom properties, mapped into Tailwind's or the component library's theme in an app.
+  Components use role tokens, never literal values.
 - **Shared components** for everything that repeats: buttons, links, nav, cards, inputs, the
   signature component. One version of each, with its states (hover, focus, pressed, disabled,
   loading, error). No page-specific copies of the same component; extract at the third repeat.
@@ -191,6 +196,9 @@ Every build, not just sites someone will maintain, leaves a system behind:
   roles, the components with their files and states, motion, imagery, states, do's and don'ts, and
   the file each token comes from. More than one page: lock the system after the first, and record a
   page that genuinely needs something else as a variant, not a local override.
+- **One visual owner** keeps shared decisions coherent across screens. When the task already
+  involves delegates, scope their work around the same component sources and use bounded review
+  questions. Resolve findings in the shared implementation and capture the affected screens again.
 - **Checked**: `design_lint.cjs --design-md DESIGN.md` on every page reports no drift (a font or a
   much-used color the record doesn't name) and a type scale and palette within its limits, or the
   reason in DESIGN.md. The check found two literal colors on the Casino Royale page that its
@@ -199,10 +207,12 @@ Every build, not just sites someone will maintain, leaves a system behind:
 ## 8. What every build delivers
 
 - the brief, with the inferences marked
-- the direction: the idea in one sentence, the three directions considered and why this one
+- the direction, for a new or replaced system: the idea, candidate captures and the observed
+  reasons for the choice
 - the pages or screens, verified (SKILL.md phase 7) with no BAN findings from `design_lint.cjs`
 - the tokens file, the shared components, and DESIGN.md naming both
 - for a redesign: the before record and the comparison, with every dropped item explained
 - for a site or app someone will maintain: its verification skill
 - the report: what changed, what was verified, what's mocked or a stand-in, which required skills
-  were used and what each found, and what the user must do by hand
+  were used and what each found, the reviewed captures and corrections, and any remaining gaps
+  or work the user must do by hand

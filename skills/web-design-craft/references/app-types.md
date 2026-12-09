@@ -55,10 +55,33 @@ claim"), the main flows end to end, roles and what each may see, and the data's 
 one item, typical, a thousand, the longest name, missing fields, slow or failed requests. Read the
 repo's design system and component list first; reuse before building.
 
+**Read references through the code.** When the reference has available source, trace the screen
+through its shell, token definitions, type roles, shared controls, icons, state and tests. Label
+measurements and inferences. Check computed styles as well as class names, since a project may
+redefine a utility such as `text-sm`. Connect each useful decision to the user's task. Record the
+reference revision and any difference between its docs, code and published captures. Apply its
+principles in the project's own identity, with attribution for any permitted code reuse.
+
 **Direction.** Not a theme: the product's personality, carried by type, color roles, density, motion
 grammar and one signature interaction that serves the main job (TEK Profiles: the editor beside a
 live preview of the member's page, with an outline for reordering sections). Decide light and dark
 together, as role tokens, from the start.
+
+**Establish the system on one flow.** For a new product or a replacement visual system, inspect
+the repeated controls together in the project's gallery, a dev route or an equivalent local
+preview. Include the buttons, inputs, rows, navigation, menus and dialogs that the flow uses, with
+their applicable states and themes. Build one main flow with realistic content, review it against
+the references and correct it before extending those decisions to other screens. An existing
+component fix can use its existing preview or affected screen. Keep preview data synthetic and
+use the project's development-only convention.
+
+**Choose values by role.** Define type roles for reading, page titles, section headings, labels,
+metadata and code. Check line-height, optical size and weight at the rendered size. Give color,
+spacing, control geometry, icon family and stroke a shared source. Fit density and targets to
+the input device and task. Reference values such as a desktop app's 13 px UI text or 736 px
+reading column are measurements of that app, with the project's own values chosen by inspection.
+An established workhorse font can suit those roles. When the design lint flags a deliberate
+choice as `FONT-DEFAULT`, record the rendered rationale in DESIGN.md and use its `--allow` option.
 
 **Real content.** Realistic seeded data, labeled synthetic and kept apart from real people's data;
 real copy for empty, error and first-use states; icons from the one library the project uses. A
@@ -85,6 +108,20 @@ the bundle: Vercel's `web-interface-guidelines` and `baseline-ui` before buildin
   like the rush page's `?date=` (a query parameter, or a control in demo mode only).
 - Overlays and composite widgets from the platform (`<dialog>`, `popover`) or the project's tested
   library (dialog, menu, combobox), not hand-rolled focus traps.
+
+**Preserve the user's place.** Check the behavior the flow relies on while implementing it.
+- Keep active and inactive controls the same size. Reserve space for hover actions and for
+  loading or success content so labels and neighboring controls hold their position.
+- Align shell regions through shared dimensions. Let secondary panels collapse when the main
+  task needs the space. Test changing window and panel sizes, with long names and open overlays.
+- Preserve drafts, selection and scroll through the supported navigation. Use the framework's
+  state or cache mechanism so returning to loaded data refreshes quietly. Choose retention and
+  rendering strategies appropriate to the stack and data size.
+- For streaming or late content, test the first visible frame and the reader's position as
+  images, math, diagrams and older rows arrive. Follow new content when the reader intends it
+  and let their own scrolling take control. Exercise a realistically large list or conversation.
+- Use motion to communicate selection or state changes. Handle interruption, replacement lists,
+  off-screen elements and reduced motion, including JavaScript-driven animation.
 
 **Run it.**
 - The dev server for iteration, the production build (`build`, then `start`) before calling it done:
@@ -119,6 +156,19 @@ the bundle: Vercel's `web-interface-guidelines` and `baseline-ui` before buildin
   a preview deployment, and say what you couldn't see.
 - Keep the project's own checks green (tests, typecheck, build) and use its screenshot or e2e
   scripts when it has them; this skill's scripts add the layout matrix, not a replacement.
+- Compare the main task and shared controls with the references at equivalent sizes and content
+  density. Capture before an action and after its pending, success or failure state. Check focus,
+  layout stability and state continuity as well as the final still image. Apply the significant
+  visual findings and recapture before expanding to another screen (qa-playbook.md sections 5–6).
+
+**Implementation study.** Phaethon [revision 5dfa8c6](https://github.com/jerynv/phaethon/tree/5dfa8c6bf6c8cd17adb09ea3e65aed3adbc38bd4)
+shows these relationships within `src/web/src/` in `index.css` (tokens and type roles),
+`components/ui/page-tabs.tsx` (reserved geometry), `components/ui/row-highlight.tsx` (conditional
+selection motion), `features/chat/timeline-scroll.ts` (reading position) and `dev/Gallery.tsx`
+(controls in both themes). The root's `e2e/chat-scroll.spec.ts` checks painted frames. Its
+`docs/UI-PUNCHLIST.md` records the corrections behind the result. Use this as an implementation
+study, with source inspection distinguished from a live test result. Its published screenshots
+use scripted conversation content and hide setup warnings in `site/scripts/shots.spec.ts`.
 
 ## 4. Native mobile apps
 

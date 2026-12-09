@@ -1,6 +1,6 @@
 ---
 name: web-design-craft
-description: Design, build and verify interfaces that look made by a studio, not generated, and keep them consistent as they grow - brand and landing pages, themed event microsites, portfolios, and product UI in web apps (dashboards, editors, settings), with guidance for native, desktop and game UI. Runs a full studio workflow (brief, references taken apart in a browser, a committed direction, real media, build, Playwright checks across widths, states, roles and light/dark, a recorded DESIGN.md) and requires the skills it bundles - Impeccable, Hallmark, Taste, frontend-design, Emil Kowalski's motion skills, Jakub Krehel's interface skills, Vercel's guidelines, Matt Pocock's grilling, and Cursor's deslop and verification skills. Use whenever the user asks to design, build, redesign, theme, polish or fix the look or layout of any page, screen or app, keep a design consistent, wants it to not look AI-made, gives a reference to match, or attaches a moodboard or deck. Use it for all TEK at IU web work, even small requests.
+description: Design, build, refine and verify brand pages and product interfaces with rendered references, reusable components and evidence from real user flows. Use for UI design, redesigns, visual polish, consistency fixes, reference sites, screenshots or moodboards, including TEK at IU web work. Routes to brand, product, native, desktop or game guidance and the relevant bundled skills, with visual review and behavior checks scaled to the change.
 ---
 
 # Web design craft
@@ -14,8 +14,9 @@ tested on a Next.js product app (TEK Profiles, signed in per role) and on a test
 browser-side routing, sign-in and dark mode. The process matters more than the theme. Follow it
 for anything with an interface, scaled to the request's size.
 
-Read [references/case-study-casino-royale.md](references/case-study-casino-royale.md) once to see
-the bar. For TEK work also read [references/tek-context.md](references/tek-context.md) first.
+For brand and themed work, read [references/case-study-casino-royale.md](references/case-study-casino-royale.md)
+once to see the bar. For product work, start with [references/app-types.md](references/app-types.md)
+section 3. For TEK work also read [references/tek-context.md](references/tek-context.md) first.
 
 ## What "this quality" means
 
@@ -53,13 +54,34 @@ and version. Then read what that track needs:
 | Native mobile, desktop or game UI | app-types.md sections 4 to 6 | the platform's conventions; verification with its tools |
 | An existing app or site | [design-system-memory.md](references/design-system-memory.md) section 2, first | scan and record the system, then work in its idiom |
 
-Not every phase applies to every job: name the ones you skip and why, in one line (a settings form
-needs no museum scans; it needs every state), and run the rest fully.
+Name the track before choosing references or a visual metaphor. A request for a calm workspace
+leads with tasks, density, controls and state continuity. Name the phases that apply and briefly
+explain skipped phases. A component fix uses the existing system and checks the affected states.
 
 Then read the request itself with [briefs-and-directions.md](references/briefs-and-directions.md):
 a few words (section 2), reference images, moods, styles or "like this site" (section 3), a
 ground-up redesign, restyle or polish (section 4). Every one of them ends in the direction round
-(section 5) and the same deliverables (section 8).
+(section 5) when creating or replacing a visual system, with deliverables scaled to the change
+(section 8). For a targeted edit, compare variants only when the affected design decision is open.
+
+## Evidence before advancing
+
+For a new visual system or a ground-up redesign, choose from rendered candidates at desktop and
+phone or the app's narrow supported window. Keep the captures and the observed reasons for the
+choice. Judge task clarity, hierarchy and visual character against the references and brief.
+
+For a product build spanning screens, inspect its shared controls in a gallery or equivalent
+preview, then complete and review one main user flow before extending the system. Reuse the
+project's controls and gallery when they exist. Detailed checks live in app-types.md section 3.
+
+Before reporting completion, inspect the actual captures, apply the significant findings and
+capture the result again. Tie each resolved finding to the changed component and resulting state.
+Check the intended visual quality and the behavior users depend on. Reviewers cite observed
+evidence. A completion verdict includes the observed visual quality and the functional results.
+
+Keep one owner for the visual system and final integration. If delegation is already requested,
+give reviewers bounded questions and integrate their findings through that owner. Update DESIGN.md
+from the implemented result as decisions change. Use existing task records for this evidence.
 
 ## Required skills
 
@@ -83,13 +105,15 @@ pack. A pack's own scope holds: Taste is for company and marketing sites; Hallma
 designs, and its redesign method applies when the user asks for a redesign (small edits to an
 existing design stay in the project's own system); this workflow takes Hallmark's custom-direction
 route, since dealing its catalog themes needs its script. In the PR and the report, list each required skill you used and what
-it found or changed.
+it found or changed. Load the originals required for the active track and phase as they become
+relevant. For each, record the invocation or bundled file read, the applicable finding and what
+changed or passed inspection. Report unavailable skills and checks explicitly.
 
 ## Workflow
 
-Create a task per phase and keep it current. Phases 0 to 3 come before any page code. Small
-requests still run the relevant phases (a themed button still needs references, a rebuilt asset
-and a QA matrix).
+For substantial work, create a task per applicable phase and keep it current. Phases 0 to 3 come
+before production page implementation. Direction prototypes belong to phase 3. Small requests
+run the relevant steps at component scale using the project's existing system and checks.
 
 ### 0. Orient: read before asking
 
@@ -166,7 +190,7 @@ they're around); check it against the memory and competitor tests (section 6).
 Then write a short art direction before building:
 
 - the world (what the page is, physically) or, for a product, its personality and density
-- the palette as hex tokens taken from its materials, as roles, in light and dark if both ship
+- the palette as role tokens derived from its materials or product, in light and dark if both ship
 - the type trio, picked from specimens (`scripts/fetch_fonts.py` + `scripts/font_specimen.py`,
   then screenshot and read)
 - the signature interaction and motion grammar
@@ -268,9 +292,12 @@ without a reason.
 
 Then look: first screens, each section, each state, zoomed details, motion frames. Run
 `design:design-critique` on the screenshots when it's installed (otherwise critique them against
-design-rules.md yourself) and fix what it finds.
+design-rules.md yourself) and fix what it finds. Follow the capture, critique, correction and
+recapture loop in qa-playbook.md sections 5 and 6, including reference comparisons and the main flow.
 
-Then the review passes, in a fresh context where you can. **Required, all of them:**
+Then run the review passes in a fresh context where available. A new or replaced visual system
+gets all applicable passes below. For a targeted fix, run the passes covering the affected UI and
+behavior, together with the project's required checks.
 
 1. `jakub-krehel/better-interface` on the screens (`interface-review` for a branch, PR or diff):
    domain order, evidence for each finding, the cheapest fix.
@@ -311,17 +338,19 @@ Playbook, review passes and known bugs: [references/qa-playbook.md](references/q
 - Stop what you started (a dev server's whole process group) and delete saved sessions.
 - Send the user 2x screenshots of what changed, on the device they care about.
 - Report briefly: what changed, what you verified, what's mocked, which required skills you used
-  and what each found, and what they must do by hand later.
+  and what each found, and what they must do by hand later. Link the reviewed captures and the
+  resolved findings. State the remaining visual or behavior gaps and any checks still unverified.
 
 ### Follow-up requests
 
-- Follow-ups run the required skills of every phase they touch: a carousel fix still gets
-  `better-layout`, `better-motion`, `emil-design-eng`, `state-machine` and the phase 7 reviews.
+- Follow-ups run the relevant skills for the phases they touch. A carousel fix checks its layout,
+  controls and states, with the motion skills when its motion changes, plus the applicable reviews.
 - Keep the world consistent: read its DESIGN.md, reuse its tokens, fonts, components and
   materials. Update the DESIGN.md when the system changes, and the verification skill's feature
   map when a feature does.
 - Extract a shared component or token only when a pattern repeats three or more times.
-- Small asks still get references, rebuilt assets and the QA matrix.
+- Small asks use the existing component as a reference and verify the changed states and widths.
+  Rebuild assets when the change needs them.
 - When the user chooses a pattern (a carousel), make that pattern work well. Fix the real
   problems inside their choice rather than arguing for yours: show position, open on the relevant
   item, align to the gutter, let cards fit their text.

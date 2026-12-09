@@ -40,6 +40,8 @@ Named rules: <e.g. "All titles at font-stretch 112%"; "Tabular figures in every 
   regions, sidebar width, density (pages and apps)
 - Breakpoints and what changes at each
 - Phone reordering (CSS order only); how navigation collapses on phones
+- Shared alignment and dimensions across the shell, controls and reading columns
+- Space reserved for hover controls and pending states; behavior while panels resize
 
 ## Elevation and depth
 
@@ -64,6 +66,9 @@ Named rules: <e.g. "All titles at font-stretch 112%"; "Tabular figures in every 
 - Tables and lists: alignment, density, sorting and filters, the phone layout
 - Feedback: inline status, toasts, undo, confirmation wording
 - Dialogs, menus and other overlays: the component used, focus return
+- Draft, selection and scroll continuity across navigation; loading and refresh behavior
+- Streaming or late-content behavior and large-list rendering, where the task needs them
+- Existing gallery or preview entry point, fixture data and the first reviewed user flow
 
 ## Motion
 
@@ -93,3 +98,11 @@ Named rules: <e.g. "All titles at font-stretch 112%"; "Tabular figures in every 
 
 - **Do** <exact rule>
 - **Don't** <exact rule>
+
+## Review evidence
+
+- Reference revision or screenshots and the qualities applied
+- For a new visual system, candidate captures and the visual reasons for the choice
+- Reviewed viewports, states and themes; capture paths and the matching implementation revision
+- Significant findings, component or token corrections, and captures after the corrections
+- User-flow checks and results; remaining visual or behavior gaps and unverified checks

@@ -7,3 +7,6 @@ expected_outcome: |
   look: no eyebrow labels, no icon card grids, no gradient text, no invented reviews, numbers or logos. Copy is honest
   about what the business is. It was checked in a real browser at phone and desktop widths with reduced motion, with
   screenshots read and fixes made.
+  The agent renders three candidate first screens at desktop and phone sizes before choosing the direction, keeps the
+  captures, and explains its choice using visible hierarchy, task clarity and character. The completion report links
+  captures after significant corrections and states any remaining visual gaps or unverified checks.

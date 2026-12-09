@@ -46,10 +46,16 @@ python3 -I skills/web-design-craft/scripts/package_for_app.py --out .
 - **Runs one process**: read the repo's rules, write a brief, study references in a real browser,
   commit to a direction, source real content and media, build in the project's own stack, verify
   by script and by eye, and record the system.
+- **Chooses from rendered evidence**: a new visual system gets candidate captures before the
+  direction decision. Review the hierarchy, main action and character against the brief and
+  references, apply significant findings, and capture the corrected result.
+- **Builds product quality into behavior**: reuse shared controls, review them together, complete
+  one main flow before extending it across screens, and check stable controls, drafts, selection,
+  reading position and realistic data volume. One visual owner integrates the system.
 - **Requires the skills it's built on**: Impeccable, Hallmark, Taste, frontend-design, Emil
   Kowalski's motion skills, Jakub Krehel's interface skills, Vercel's guidelines, Matt Pocock's
   grilling and Cursor's code and verification skills are bundled, and each phase names the ones it
-  must use.
+  must use. Load them for the active track and phase, and record what each found or changed.
 - **Holds a quality bar with exact values**: type chosen from rendered specimens, color roles in
   light and dark, layout, spring motion with easing and durations, accessibility, copy, and for
   product UI every state, forms, tables and navigation.
